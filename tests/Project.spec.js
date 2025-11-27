@@ -1,0 +1,65 @@
+import { test, expect, chromium } from '@playwright/test';
+
+test('TodoMVC application', async ({ page }) => {
+
+
+  const browser = await chromium.launch();
+  headless: false
+  slowmo: 5000;
+  const context = await browser.newContext();
+  // recordVideo: { dir: 'videos/'};
+  await page.goto('https://todomvc.com/examples/react/dist/');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').fill('I like to go speed in bike ');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').fill('I\'m a Quick Learner');
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').fill('I\'ve love to Explore and travell');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').fill('I\'ve love to Explore and Travell');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').dblclick();
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').press('ArrowRight');
+  await page.getByTestId('text-input').fill('I\'ve love to Explore and Travel');
+  await page.getByTestId('text-input').press('Enter');
+  await expect(page.getByText('I&#x27;ve love to Explore and')).toBeVisible();
+  await expect(page.getByTestId('todo-list')).toContainText('I like to go speed in bike');
+  await expect(page.getByTestId('todo-list')).toMatchAriaSnapshot(`- text: I like to go speed in bike`);
+  await page.getByRole('link', { name: 'Active' }).click();
+  await page.getByRole('link', { name: 'Completed' }).click();
+  await page.getByRole('link', { name: 'All' }).click();
+  await page.getByRole('link', { name: 'Active' }).click();
+  await page.getByRole('link', { name: 'All' }).click();
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').fill('Not Yet Completed anythings as of now');
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').click();
+  await page.getByTestId('text-input').press('Enter');
+  await page.getByRole('listitem').filter({ hasText: 'I like to go speed in bike' }).getByTestId('todo-item-toggle').check();
+  await page.getByRole('listitem').filter({ hasText: 'I&#x27;m a Quick Learner' }).getByTestId('todo-item-toggle').check();
+  await page.getByRole('listitem').filter({ hasText: 'I&#x27;m a Quick Learner' }).getByTestId('todo-item-toggle').uncheck();
+  await expect(page.getByTestId('todo-list')).toContainText('I&#x27;m a Quick Learner');
+  await page.getByRole('listitem').filter({ hasText: 'I&#x27;m a Quick Learner' }).getByTestId('todo-item-toggle').check();
+  await page.getByRole('listitem').filter({ hasText: 'I like to go speed in bike' }).getByTestId('todo-item-toggle').uncheck();
+  await expect(page.getByText('I like to go speed in bike')).toBeVisible();
+});
